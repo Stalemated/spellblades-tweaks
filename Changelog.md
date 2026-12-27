@@ -1,2 +1,15 @@
-## 0.1.0
-- First release.
+## 1.0.0
+- First release, for Spellblades and Such 2.3.0 and 2.4.0 on Fabric 1.20.1
+- The Magus afterimages are drawn once per frame, instead of once for every entity on screen
+- Spell icons no longer read your equipped items several times per icon and per frame, also in Invocations when it is installed
+- Orbs, rifles and the Magus and Magister armor keep their item renderer, instead of creating a new one every time they are drawn
+- A Hexed player no longer creates a new Magister every tick
+- The search for a nearby Hexblade block skips the chunk sections that cannot hold one, and no longer loads chunks
+- Each Magister counts the others once per second, instead of every tick
+- Each Magus slash is sent to a player as 5 bundles of particles, instead of 600 separate packets
+- Fix a crash when the Magus loses its target in the middle of an attack
+- Fix an error that cut the hit short when hitting with an item without spells under Spellstrike
+- Fix Deathchill freezing a burning player, which played the extinguish sound every tick
+- Fix Defiance taking extra health on hits below 1 damage
+- Fix Hexblade scouts following the wrong player and spawning buried in rock
+- Add `spellDamageAttractsHexblades`, off by default: damage from Spell Power spells counts toward Hexblade invasions

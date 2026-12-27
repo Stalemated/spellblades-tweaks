@@ -24,6 +24,8 @@ fun requiredTomlList(vararg path: String): List<String> = requireNotNull(tomlLis
     "${path.joinToString(".")} is missing in stonecutter.properties.toml"
 }
 
+fun platformRequirements(platform: String): List<String> = tomlList("publish", "${platform}_requires").orEmpty()
+
 fun projectId(key: String): Provider<String> {
     val id = sc.properties.get<String>(key)
     val placeholder = dryRunProjectIds.getValue(key)
@@ -90,7 +92,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         environment = modrinthEnvironment
         minecraftVersions.addAll(releasedVersions)
-        requires(*requiredProjects.toTypedArray())
+        requires(*(requiredProjects + platformRequirements("modrinth")).toTypedArray())
         optional(*optionalProjects.toTypedArray())
     }
 
@@ -102,7 +104,7 @@ publishMods {
         client = sides.onClient
         server = sides.onServer
         changelogType = "markdown"
-        requires(*requiredProjects.toTypedArray())
+        requires(*(requiredProjects + platformRequirements("curseforge")).toTypedArray())
         optional(*optionalProjects.toTypedArray())
     }
 }
