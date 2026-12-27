@@ -27,12 +27,15 @@ class SpellbladesTargetsTest {
 
     @ParameterizedTest
     @CsvSource({
-            "tick_SB_HEAD, setTicksFrozen, 2",
-            "hurtreal, heal, 1"
+            "com.spellbladenext.mixin.LivingEntityMixin, tick_SB_HEAD, setTicksFrozen, 2",
+            "com.spellbladenext.mixin.LivingEntityMixin, hurtreal, heal, 1",
+            "com.spellbladenext.effect.Hex, removeAttributeModifiers, findClosestMatch, 1",
+            "com.spellbladenext.Spellblades, lambda$onInitialize$65, findClosestMatch, 1",
+            "com.spellbladenext.entity.Magister, tick, getEntities, 1"
     })
-    void theChangedCallsAreTheOnlyOnesInTheirHandler(String handler, String call, int expected) throws Exception {
-        long calls = classNode("com.spellbladenext.mixin.LivingEntityMixin").methods.stream()
-                .filter(method -> method.name.equals(handler))
+    void theChangedCallsAreTheOnlyOnesInTheirMethod(String owner, String caller, String call, int expected) throws Exception {
+        long calls = classNode(owner).methods.stream()
+                .filter(method -> method.name.equals(caller))
                 .flatMap(method -> Stream.of(method.instructions.toArray()))
                 .filter(instruction -> instruction instanceof MethodInsnNode invoked && invoked.name.equals(call))
                 .count();

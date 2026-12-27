@@ -4,10 +4,13 @@
     "compatibilityLevel": "${mixin_compatibility}",
     "minVersion": "0.8",
     "mixins": [
+        "HexMixin",
+        "MagisterMixin",
         "MagusFollowGoalMixin",
         "MinecraftServerMixin",
         "SpellbladesItemStackMixin",
-        "SpellbladesLivingEntityMixin"
+        "SpellbladesLivingEntityMixin",
+        "SpellbladesMixin"
     ],
     "client": [
         "client.ItemRendererProviderMixin"

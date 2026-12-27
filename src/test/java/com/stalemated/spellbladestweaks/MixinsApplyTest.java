@@ -12,6 +12,8 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MixinsApplyTest {
+    private static final String MIXIN_EXTRAS_BRIDGE = "$mixinextras$bridge";
+
     @Test
     void spellbladesNoLongerDrawsAfterimagesPerEntity() throws Exception {
         assertEquals(List.of(), methodsContaining("net.minecraft.client.renderer.LevelRenderer", "renderCleann"));
@@ -30,17 +32,24 @@ class MixinsApplyTest {
 
     @ParameterizedTest
     @CsvSource({
+            "com.spellbladenext.effect.Hex, keepOneScoutPerPlayer",
+            "com.spellbladenext.effect.Hex, searchLoadedSections",
+            "com.spellbladenext.Spellblades, searchLoadedSections",
+            "com.spellbladenext.entity.Magister, countOncePerSecond",
             "com.spellbladenext.entity.ai.MagusFollowGoal, waitForATarget",
             "net.minecraft.world.entity.LivingEntity, freezeUnlessBurning",
             "net.minecraft.world.entity.LivingEntity, neverHealBelowZero",
             "net.minecraft.world.item.ItemStack, skipItemsWithoutSpells"
     })
-    void bugFixesReachTheirTarget(String target, String fix) throws Exception {
+    void fixesReachTheirTarget(String target, String fix) throws Exception {
         assertEquals(1, methodsContaining(target, "spellblades_tweaks$" + fix).size());
     }
 
     private static List<String> methodsContaining(String className, String text) throws ClassNotFoundException {
         Class<?> target = Class.forName(className, false, MixinsApplyTest.class.getClassLoader());
-        return Stream.of(target.getDeclaredMethods()).map(Method::getName).filter(name -> name.contains(text)).toList();
+        return Stream.of(target.getDeclaredMethods())
+                .map(Method::getName)
+                .filter(name -> name.contains(text) && !name.contains(MIXIN_EXTRAS_BRIDGE))
+                .toList();
     }
 }
