@@ -2,13 +2,13 @@ package com.stalemated.spellbladestweaks.hexblade;
 
 import com.spellbladenext.Spellblades;
 import com.spellbladenext.entity.Magister;
-import com.spellbladenext.invasions.piglinsummon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -37,14 +37,26 @@ public final class HexScout {
     }
 
     private static void send(ServerLevel level, Player player) {
-        BlockPos ground = piglinsummon.getSafePositionAroundPlayer(level, player.getOnPos(), RANGE);
-        if (ground == null) return;
-        if (!level.getEntities(Spellblades.REAVER, magister -> isScoutOf(magister, player)).isEmpty()) return;
+        OpenGround.in(level)
+                .below(OpenGround.startNear(player.getOnPos(), level.getRandom()))
+                .filter(ground -> isDrySolidGround(level, ground))
+                .filter(ground -> !hasScoutAnywhere(level, player))
+                .ifPresent(ground -> spawn(level, player, ground));
+    }
 
+    private static boolean isDrySolidGround(ServerLevel level, BlockPos ground) {
+        return level.getFluidState(ground).isEmpty() && level.getBlockState(ground.below()).canOcclude();
+    }
+
+    private static boolean hasScoutAnywhere(ServerLevel level, Player player) {
+        return !level.getEntities(Spellblades.REAVER, magister -> isScoutOf(magister, player)).isEmpty();
+    }
+
+    private static void spawn(ServerLevel level, Player player, BlockPos ground) {
         Magister scout = new Magister(Spellblades.REAVER, level);
         scout.isScout = true;
         scout.nemesis = player;
-        scout.setPos(ground.getX(), ground.getY(), ground.getZ());
+        scout.setPos(Vec3.atBottomCenterOf(ground));
         scout.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(player.position(), ARRIVAL_SPEED, ScoutOrder.STOP_DISTANCE));
         level.addFreshEntity(scout);
     }
