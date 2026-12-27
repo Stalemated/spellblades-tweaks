@@ -42,8 +42,6 @@ publishMods {
 
 tasks {
     processResources {
-        exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta")
-
         val fabricModJson = destinationDir.resolve("fabric.mod.json")
         val declaredMixins = mixinConfigs
         doLast {

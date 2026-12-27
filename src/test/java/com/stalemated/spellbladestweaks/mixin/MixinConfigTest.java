@@ -1,8 +1,8 @@
-package com.stalemated.templatemod.mixin;
+package com.stalemated.spellbladestweaks.mixin;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.stalemated.templatemod.TemplateMod;
+import com.stalemated.spellbladestweaks.SpellbladesTweaks;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MixinConfigTest {
-    private static final String MOD_PREFIX = TemplateMod.MOD_ID + "$";
+    private static final String MOD_PREFIX = SpellbladesTweaks.MOD_ID + "$";
     private static final String CONFIG_SUFFIX = ".mixins.json";
     private static final List<String> LOADER_METADATA = List.of("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml");
     private static final Pattern DECLARED_CONFIG = Pattern.compile("\"([^\"]+\\.mixins\\.json)\"");

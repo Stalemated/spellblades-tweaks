@@ -16,10 +16,10 @@
     "environment": "${environment}",
     "entrypoints": {
         "main": [
-            "com.stalemated.templatemod.TemplateMod"
+            "com.stalemated.spellbladestweaks.SpellbladesTweaks"
         ],
         "client": [
-            "com.stalemated.templatemod.TemplateModClient"
+            "com.stalemated.spellbladestweaks.SpellbladesTweaksClient"
         ]
     },
     "depends": {

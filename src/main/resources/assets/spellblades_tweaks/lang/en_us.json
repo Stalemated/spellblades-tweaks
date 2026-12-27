@@ -1,0 +1,8 @@
+{
+    "spellblades_tweaks.config.title": "Spellblades & Such Tweaks",
+    "spellblades_tweaks.category.general": "General",
+    "spellblades_tweaks.option.enabled": "Enabled",
+    "spellblades_tweaks.option.enabled.desc": "Turns the mod on or off.",
+    "spellblades_tweaks.option.repeats": "Repeats",
+    "spellblades_tweaks.option.repeats.desc": "How many times the effect repeats."
+}
