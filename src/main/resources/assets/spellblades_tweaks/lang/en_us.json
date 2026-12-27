@@ -1,8 +1,6 @@
 {
     "spellblades_tweaks.config.title": "Spellblades & Such Tweaks",
     "spellblades_tweaks.category.general": "General",
-    "spellblades_tweaks.option.enabled": "Enabled",
-    "spellblades_tweaks.option.enabled.desc": "Turns the mod on or off.",
-    "spellblades_tweaks.option.repeats": "Repeats",
-    "spellblades_tweaks.option.repeats.desc": "How many times the effect repeats."
+    "spellblades_tweaks.option.spell_damage_attracts_hexblades": "Spell Damage Attracts Hexblades",
+    "spellblades_tweaks.option.spell_damage_attracts_hexblades.desc": "Damage from spells counts as magic for the Hexblades, so casting can bring their invasions. Spellblades and Such only counts vanilla magic damage."
 }
