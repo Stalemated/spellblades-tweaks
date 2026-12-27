@@ -1,8 +1,7 @@
-package com.stalemated.spellbladestweaks.mixin;
+package com.stalemated.spellbladestweaks;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.stalemated.spellbladestweaks.SpellbladesTweaks;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;

@@ -6,6 +6,7 @@ plugins {
     id("mod-conventions")
     id("mod-publishing")
     id("slib")
+    id("spellblades")
     id("dev-mods")
 }
 
@@ -18,6 +19,7 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
+    testImplementation("net.fabricmc:fabric-loader-junit:${property("deps.fabric_loader")}")
     testRuntimeOnly(files(sourceSets.main.get().compileClasspath))
 }
 
