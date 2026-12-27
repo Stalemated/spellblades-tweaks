@@ -2,6 +2,7 @@ package com.stalemated.spellbladestweaks;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.lang.reflect.Method;
@@ -25,6 +26,17 @@ class MixinsApplyTest {
     })
     void itemsReuseTheirRenderer(String provider) throws Exception {
         assertEquals(1, methodsContaining(provider, "spellblades_tweaks$reuseItemRenderer").size());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "com.spellbladenext.entity.ai.MagusFollowGoal, waitForATarget",
+            "net.minecraft.world.entity.LivingEntity, freezeUnlessBurning",
+            "net.minecraft.world.entity.LivingEntity, neverHealBelowZero",
+            "net.minecraft.world.item.ItemStack, skipItemsWithoutSpells"
+    })
+    void bugFixesReachTheirTarget(String target, String fix) throws Exception {
+        assertEquals(1, methodsContaining(target, "spellblades_tweaks$" + fix).size());
     }
 
     private static List<String> methodsContaining(String className, String text) throws ClassNotFoundException {

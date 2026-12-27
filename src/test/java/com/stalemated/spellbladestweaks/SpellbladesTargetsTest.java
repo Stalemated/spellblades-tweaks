@@ -1,12 +1,16 @@
 package com.stalemated.spellbladestweaks;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -21,10 +25,25 @@ class SpellbladesTargetsTest {
         assertEquals(List.of("renderCleann"), injected);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "tick_SB_HEAD, setTicksFrozen, 2",
+            "hurtreal, heal, 1"
+    })
+    void theChangedCallsAreTheOnlyOnesInTheirHandler(String handler, String call, int expected) throws Exception {
+        long calls = classNode("com.spellbladenext.mixin.LivingEntityMixin").methods.stream()
+                .filter(method -> method.name.equals(handler))
+                .flatMap(method -> Stream.of(method.instructions.toArray()))
+                .filter(instruction -> instruction instanceof MethodInsnNode invoked && invoked.name.equals(call))
+                .count();
+
+        assertEquals(expected, calls);
+    }
+
     private static ClassNode classNode(String className) throws IOException {
         ClassNode node = new ClassNode();
         try (InputStream bytes = SpellbladesTargetsTest.class.getResourceAsStream("/" + className.replace('.', '/') + ".class")) {
-            new ClassReader(bytes).accept(node, ClassReader.SKIP_CODE);
+            new ClassReader(bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         }
         return node;
     }
