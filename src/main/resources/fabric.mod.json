@@ -20,6 +20,9 @@
         ],
         "client": [
             "com.stalemated.spellbladestweaks.SpellbladesTweaksClient"
+        ],
+        "mixinsquared": [
+            "com.stalemated.spellbladestweaks.compat.SpellbladesMixinCanceller"
         ]
     },
     "depends": {
@@ -27,6 +30,7 @@
         "minecraft": "${minecraft}",
         "java": ">=${java_version}",
         "fabric-api": "*",
-        "s_lib": ">=${slib}"
+        "s_lib": ">=${slib}",
+        "spellbladenext": "~2.3.0"
     }
 }
