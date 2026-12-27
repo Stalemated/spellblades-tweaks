@@ -41,10 +41,16 @@ class MixinsApplyTest {
             "com.spellbladenext.entity.ai.MagusThrowGoal, bundleSlashParticles",
             "net.minecraft.world.entity.LivingEntity, freezeUnlessBurning",
             "net.minecraft.world.entity.LivingEntity, neverHealBelowZero",
-            "net.minecraft.world.item.ItemStack, skipItemsWithoutSpells"
+            "net.minecraft.world.item.ItemStack, skipItemsWithoutSpells",
+            "net.spell_engine.client.util.SpellRender, skipSpellbladesIconsThatNeverChange"
     })
     void fixesReachTheirTarget(String target, String fix) throws Exception {
         assertEquals(1, methodsContaining(target, "spellblades_tweaks$" + fix).size());
+    }
+
+    @Test
+    void theInvokeFixStaysOutWithoutInvoke() throws Exception {
+        assertEquals(List.of(), methodsContaining("net.spell_engine.client.util.SpellRender", "skipInvokeIconsThatNeverChange"));
     }
 
     private static List<String> methodsContaining(String className, String text) throws ClassNotFoundException {

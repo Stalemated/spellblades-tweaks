@@ -1,6 +1,7 @@
 {
     "required": true,
     "package": "com.stalemated.spellbladestweaks.mixin",
+    "plugin": "com.stalemated.lib.mixin.ConditionalMixinPlugin",
     "compatibilityLevel": "${mixin_compatibility}",
     "minVersion": "0.8",
     "mixins": [
@@ -14,7 +15,9 @@
         "SpellbladesMixin"
     ],
     "client": [
-        "client.ItemRendererProviderMixin"
+        "client.InvokeIconMixin",
+        "client.ItemRendererProviderMixin",
+        "client.SpellbladesIconMixin"
     ],
     "injectors": {
         "defaultRequire": 1

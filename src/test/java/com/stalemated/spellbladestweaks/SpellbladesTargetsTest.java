@@ -29,6 +29,7 @@ class SpellbladesTargetsTest {
     @CsvSource({
             "com.spellbladenext.mixin.LivingEntityMixin, tick_SB_HEAD, setTicksFrozen, 2",
             "com.spellbladenext.mixin.LivingEntityMixin, hurtreal, heal, 1",
+            "com.spellbladenext.mixin.SpellRenderMixin, iconTextureReplaceSpellblade, setReturnValue, 1",
             "com.spellbladenext.effect.Hex, removeAttributeModifiers, findClosestMatch, 1",
             "com.spellbladenext.Spellblades, lambda$onInitialize$65, findClosestMatch, 1",
             "com.spellbladenext.entity.Magister, tick, getEntities, 1",

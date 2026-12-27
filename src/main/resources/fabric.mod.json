@@ -31,6 +31,6 @@
         "java": ">=${java_version}",
         "fabric-api": "*",
         "s_lib": ">=${slib}",
-        "spellbladenext": "~2.3.0"
+        "spellbladenext": ["2.3.0", "2.4.0"]
     }
 }
