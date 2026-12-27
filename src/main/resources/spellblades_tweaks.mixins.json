@@ -6,7 +6,9 @@
     "mixins": [
         "HexMixin",
         "MagisterMixin",
+        "MagusAttackGoalMixin",
         "MagusFollowGoalMixin",
+        "MagusThrowGoalMixin",
         "MinecraftServerMixin",
         "SpellbladesItemStackMixin",
         "SpellbladesLivingEntityMixin",

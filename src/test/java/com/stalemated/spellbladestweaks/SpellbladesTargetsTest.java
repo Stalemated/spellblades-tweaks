@@ -31,7 +31,9 @@ class SpellbladesTargetsTest {
             "com.spellbladenext.mixin.LivingEntityMixin, hurtreal, heal, 1",
             "com.spellbladenext.effect.Hex, removeAttributeModifiers, findClosestMatch, 1",
             "com.spellbladenext.Spellblades, lambda$onInitialize$65, findClosestMatch, 1",
-            "com.spellbladenext.entity.Magister, tick, getEntities, 1"
+            "com.spellbladenext.entity.Magister, tick, getEntities, 1",
+            "com.spellbladenext.entity.ai.MagusAttackGoal, spawnParticlesSlash, schedule, 1",
+            "com.spellbladenext.entity.ai.MagusThrowGoal, spawnParticlesSlash, schedule, 1"
     })
     void theChangedCallsAreTheOnlyOnesInTheirMethod(String owner, String caller, String call, int expected) throws Exception {
         long calls = classNode(owner).methods.stream()

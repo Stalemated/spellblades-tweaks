@@ -36,7 +36,9 @@ class MixinsApplyTest {
             "com.spellbladenext.effect.Hex, searchLoadedSections",
             "com.spellbladenext.Spellblades, searchLoadedSections",
             "com.spellbladenext.entity.Magister, countOncePerSecond",
+            "com.spellbladenext.entity.ai.MagusAttackGoal, bundleSlashParticles",
             "com.spellbladenext.entity.ai.MagusFollowGoal, waitForATarget",
+            "com.spellbladenext.entity.ai.MagusThrowGoal, bundleSlashParticles",
             "net.minecraft.world.entity.LivingEntity, freezeUnlessBurning",
             "net.minecraft.world.entity.LivingEntity, neverHealBelowZero",
             "net.minecraft.world.item.ItemStack, skipItemsWithoutSpells"
