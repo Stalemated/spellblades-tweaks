@@ -23,6 +23,8 @@ publish.modrinth_environment = "client_and_server"
 publish.requires = ["s-lib"]
 publish.optional = ["yacl"]
 
+dev.spark = true
+
 
 ["1.20.1"]
 mod.mc_releases = ["1.20.1"]
@@ -45,3 +47,5 @@ deps.playeranimator = "yDqYTUaf"
 deps.cardinal_components = "5.2.2"
 deps.tiny_config = "2.3.2"
 deps.basic_math = "0.6.1"
+deps.spark = "maven.modrinth:spark:XGW2fviP"
+runtime.spark = ["spark"]
