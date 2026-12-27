@@ -83,8 +83,10 @@ tasks {
 
     withType<Jar>().configureEach {
         val licenseName = "LICENSE-$modId"
+        val thirdPartyLicensesName = "THIRD_PARTY_LICENSES-$modId.md"
         inputs.property("mod_id", modId)
         from(rootProject.file("LICENSE")) { rename { licenseName } }
+        from(rootProject.file("THIRD_PARTY_LICENSES.md")) { rename { thirdPartyLicensesName } }
     }
 
     register<Copy>("buildAndCollect") {
